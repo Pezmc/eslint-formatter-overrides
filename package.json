@@ -1,6 +1,6 @@
 {
   "name": "eslint-formatter-overrides",
-  "version": "0.0.2",
+  "version": "1.0.0",
   "description": "Generates a set of overrides that disables ESLint for all existing failures.",
   "keywords": [
     "eslint",
@@ -14,6 +14,11 @@
     "test": "eslint . -f ./index.js"
   },
   "devDependencies": {
-    "eslint": "^10.16.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0 || ^10.0.0"
   }
 }

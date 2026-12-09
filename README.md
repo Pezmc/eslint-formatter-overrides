@@ -39,32 +39,42 @@ When you run ESLint just specify `eslint-formatter-overrides` as the formatter:
 eslint -f overrides [file|dir|glob]*
 ```
 
-or if you use an older version of ESLint:
+Requires ESLint 9 or 10 with a flat config (`eslint.config.js`). For ESLint 8 or `.eslintrc` configs, use version 0.x of this formatter.
 
-```shell
-eslint -f node_modules/eslint-formatter-overrides [file|dir|glob]*
-```
-
-See http://eslint.org/docs/user-guide/command-line-interface#-f---format
+See https://eslint.org/docs/latest/use/command-line-interface#-f---format
 
 ### Overriding Rules
 
-The formatter will output an array of override rules, like the following:
+The formatter will output an array of config objects, like the following:
 
 ```json
-{
-    "overrides": [{
+[
+    {
         "rules": {
             "comma-spacing": "off"
         },
         "files": [
             "failing-file.js"
         ]
-    }]
-}     
+    }
+]
 ```
 
-Add this to your [eslint config file](https://eslint.org/docs/latest/use/configure/configuration-files).
+Add these to the end of the array in your [eslint config file](https://eslint.org/docs/latest/use/configure/configuration-files), after your own rules so they take precedence:
+
+```js
+export default [
+    // ...your existing config
+    {
+        rules: {
+            "comma-spacing": "off"
+        },
+        files: [
+            "failing-file.js"
+        ]
+    }
+]
+```
 
 Now, all rule failures in your eslint project are disabled on a per file basis.
 
