@@ -1,6 +1,7 @@
 /**
- * Formats eslint output as a set of rule overrides, e.g.:
- * 
+ * Formats eslint output as flat config objects that turn off each failing rule
+ * for the files it fails in, e.g.:
+ *
  * [
  *    {
  *        "rules": {
@@ -31,6 +32,11 @@ module.exports = function (messagesByFile, context) {
 
         for (const message of file.messages) {
             const messageId = message.ruleId
+            // Parse errors and unused disable directives have no rule to turn off
+            if (!messageId) {
+                continue
+            }
+
             if (!map.has(messageId)) {
                 map.set(messageId, new Set())
             }
@@ -56,7 +62,7 @@ module.exports = function (messagesByFile, context) {
 
     console.log(`There were ${rules.length} rule failures in ${filesByMessage.size} files.\n`)
     
-    console.log("Copy the following rule overrides into the overrides section of your ESLint config file to disable each rule failure:")
+    console.log("Add the following config objects to the end of the array in your eslint.config.js to disable each rule failure:")
 
-    return JSON.stringify({ overrides: rules }, null, 4)
+    return JSON.stringify(rules, null, 4)
 }
